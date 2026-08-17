@@ -1,278 +1,177 @@
 @page {
-
     size: A4;
-
-    margin: 20mm;
-
+    margin: 15mm;
 }
 
+* {
+    box-sizing: border-box;
+}
 
+html,
+body {
+    margin: 0;
+    padding: 0;
+}
 
 body {
-
     font-family: Arial, Helvetica, sans-serif;
-
     color: #000;
-
     background: #fff;
-
 }
-
-
 
 .folha {
-
     width: 100%;
-
-    min-height: 1000px;
-
 }
 
-
-
-
-/* Cabeçalho */
+/* ==============================
+   CABEÇALHO
+============================== */
 
 .cabecalho {
-
     text-align: center;
-
     border-bottom: 3px solid #006b3f;
-
-    padding-bottom: 20px;
-
-    margin-bottom: 25px;
-
+    padding-bottom: 15px;
+    margin-bottom: 20px;
 }
-
-
 
 .logo {
-
-    max-width: 200px;
-
-    max-height: 100px;
-
-    margin-bottom: 15px;
-
+    max-width: 180px;
+    max-height: 90px;
+    margin-bottom: 10px;
     filter: drop-shadow(0px 3px 5px rgba(0,0,0,0.20));
-
 }
-
-
 
 .cabecalho h1 {
-
     font-size: 24px;
-
-    margin: 10px 0;
-
+    margin: 8px 0;
     font-weight: bold;
-
 }
 
-
-
-
-
-/* Dados da empresa */
+/* ==============================
+   DADOS
+============================== */
 
 .dados {
-
     border: 1px solid #333;
-
     border-radius: 8px;
-
-    padding: 18px;
-
-    margin-bottom: 25px;
-
+    padding: 15px;
+    margin-bottom: 20px;
     font-size: 14px;
-
 }
-
 
 .dados p {
-
-    margin: 8px 0;
-
+    margin: 7px 0;
 }
-
-
 
 .linha {
-
     display: flex;
-
     justify-content: space-between;
-
+    gap: 20px;
 }
+
 .numero-vale {
-
-    font-size: 18px;
-
+    font-size: 16px;
     font-weight: bold;
-
     color: #006b3f;
-
 }
 
-
-
-
-/* Declaração */
+/* ==============================
+   DECLARAÇÃO
+============================== */
 
 .declaracao {
-
     text-align: justify;
-
-    font-size: 15px;
-
-    line-height: 1.7;
-
+    font-size: 14px;
+    line-height: 1.6;
 }
-
-
 
 .declaracao h2 {
-
     text-align: center;
-
     font-size: 18px;
-
-    margin-bottom: 20px;
-
+    margin: 10px 0 15px;
 }
-
-
 
 .declaracao h3 {
-
-    font-size: 15px;
-
-    margin-top: 25px;
-
+    font-size: 14px;
+    margin-top: 20px;
+    margin-bottom: 8px;
 }
-
-
-
-
 
 .motivo {
-
     border: 1px solid #333;
-
     border-radius: 5px;
-
-    min-height: 90px;
-
-    padding: 12px;
-
-    margin-top: 10px;
-
+    min-height: 70px;
+    padding: 10px;
+    margin-top: 5px;
+    white-space: pre-wrap;
+    overflow-wrap: break-word;
 }
 
-
-
-
-
-
-/* Valor */
+/* ==============================
+   VALOR
+============================== */
 
 .valor {
-
     border: 2px solid #006b3f;
-
     border-radius: 8px;
-
-    padding: 15px;
-
-    margin-top: 30px;
-
-    font-size: 18px;
-
+    padding: 12px;
+    margin-top: 20px;
+    font-size: 17px;
     font-weight: bold;
-
 }
 
-
-
-
-
-
-
-/* Assinaturas */
+/* ==============================
+   ASSINATURAS
+============================== */
 
 .assinaturas {
-
     display: flex;
-
     justify-content: space-between;
-
-    margin-top: 130px;
-
+    gap: 40px;
+    margin-top: 90px;
     text-align: center;
-
-    font-size: 14px;
-
+    font-size: 13px;
 }
-
-
 
 .assinaturas div {
-
-    width: 40%;
-
+    width: 45%;
 }
 
-
-
-
-
-
-
-/* Botão */
+/* ==============================
+   BOTÃO
+============================== */
 
 .botao {
-
-    margin-top: 40px;
-
+    margin-top: 30px;
     padding: 12px 30px;
-
     background: #198754;
-
     color: white;
-
     border: none;
-
     cursor: pointer;
-
     font-size: 16px;
-
 }
 
-
-
-
-
-/* Não imprimir o botão */
+/* ==============================
+   IMPRESSÃO
+============================== */
 
 @media print {
 
+    html,
+    body {
+        width: 100%;
+        margin: 0;
+        padding: 0;
+    }
+
+    .folha {
+        width: 100%;
+        margin: 0;
+        padding: 0;
+    }
 
     .botao {
-
-        display:none;
-
+        display: none !important;
     }
-
-
-
-    body {
-
-        margin:0;
-
-    }
-
 
 }
