@@ -1,203 +1,194 @@
 @page {
-    size: 80mm;
-    margin: 2mm;
+    size: 80mm auto;
+    margin: 0;
 }
 
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
-body{
-    font-family:Arial, Helvetica, sans-serif;
-    background:#fff;
-    color:#000;
-    width:80mm;
-    margin:0 auto;
+html,
+body {
+    width: 80mm;
+    margin: 0;
+    padding: 0;
 }
 
-.cupom{
-
-    width:100%;
-    max-width:76mm;
-
-    margin:0 auto;
-
-    padding:2mm;
-
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #fff;
+    color: #000;
 }
 
-.cabecalho{
-
-    text-align:center;
-
-    margin-bottom:8px;
-
+.cupom {
+    width: 72mm;
+    margin: 0 auto;
+    padding: 2mm 0;
 }
 
-.logo{
+/* ==============================
+   CABEÇALHO
+============================== */
 
-    width:130px;
-
-    display:block;
-
-    margin:0 auto 8px;
-
+.cabecalho {
+    text-align: center;
+    margin-bottom: 6px;
 }
 
-.cabecalho h2{
-
-    font-size:15px;
-
-    margin-bottom:2px;
-
+.logo {
+    width: 120px;
+    max-width: 100%;
+    display: block;
+    margin: 0 auto 6px;
 }
 
-.cabecalho h3{
-
-    font-size:14px;
-
-    margin-bottom:6px;
-
+.cabecalho h2 {
+    font-size: 15px;
+    margin-bottom: 2px;
+    font-weight: bold;
 }
 
-hr{
-
-    border:none;
-
-    border-top:1px dashed #000;
-
-    margin:8px 0;
-
+.cabecalho h3 {
+    font-size: 14px;
+    margin-bottom: 5px;
 }
 
-p{
+/* ==============================
+   LINHAS
+============================== */
 
-    font-size:12px;
-
-    line-height:1.5;
-
-    margin:4px 0;
-
+hr {
+    border: none;
+    border-top: 1px dashed #000;
+    margin: 7px 0;
 }
 
-.destaque{
+/* ==============================
+   TEXTOS
+============================== */
 
-    text-align:center;
-
-    font-size:15px;
-
-    font-weight:bold;
-
+p {
+    font-size: 12px;
+    line-height: 1.4;
+    margin: 3px 0;
 }
 
-.valor{
-
-    text-align:center;
-
-    font-size:22px;
-
-    font-weight:bold;
-
-    margin:8px 0;
-
+.destaque {
+    text-align: center;
+    font-size: 15px;
+    font-weight: bold;
+    margin: 5px 0;
 }
 
-.motivo{
+/* ==============================
+   VALOR
+============================== */
 
-    border:1px solid #000;
-
-    padding:6px;
-
-    min-height:55px;
-
-    word-wrap:break-word;
-
+.valor {
+    text-align: center;
+    font-size: 21px;
+    font-weight: bold;
+    margin: 7px 0;
 }
 
-.texto{
+/* ==============================
+   MOTIVO
+============================== */
 
-    text-align:justify;
-
-    font-size:11px;
-
-    line-height:1.5;
-
+.motivo {
+    border: 1px solid #000;
+    padding: 6px;
+    min-height: 50px;
+    font-size: 12px;
+    line-height: 1.4;
+    word-break: break-word;
+    overflow-wrap: break-word;
 }
 
-.assinatura{
+/* ==============================
+   DECLARAÇÃO
+============================== */
 
-    text-align:center;
-
-    margin-top:20px;
-
-    font-size:11px;
-
+h4 {
+    text-align: center;
+    font-size: 14px;
+    margin: 8px 0;
 }
 
-.rodape{
-
-    text-align:center;
-
-    font-size:10px;
-
-    margin-top:12px;
-
+.texto {
+    text-align: justify;
+    font-size: 11px;
+    line-height: 1.45;
 }
 
-.botao{
+/* ==============================
+   ASSINATURA
+============================== */
 
-    display:block;
-
-    width:280px;
-
-    margin:20px auto;
-
-    padding:12px;
-
-    background:#198754;
-
-    color:#fff;
-
-    border:none;
-
-    border-radius:5px;
-
-    cursor:pointer;
-
-    font-size:16px;
-
+.assinatura {
+    text-align: center;
+    font-size: 11px;
+    margin-top: 18px;
 }
 
-@media print{
+/* ==============================
+   RODAPÉ
+============================== */
 
-    body{
+.rodape {
+    text-align: center;
+    font-size: 9px;
+    margin-top: 8px;
+    line-height: 1.3;
+}
 
-        width:80mm;
+/* ==============================
+   BOTÃO
+============================== */
 
-        margin:0;
+.botao {
+    display: block;
+    width: 280px;
+    max-width: 90%;
+    margin: 20px auto;
+    padding: 12px;
+    background: #198754;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+}
 
-        padding:0;
+/* ==============================
+   IMPRESSÃO
+============================== */
 
+@media print {
+
+    @page {
+        size: 80mm auto;
+        margin: 0;
     }
 
-    .cupom{
-
-        width:100%;
-
-        max-width:none;
-
-        border:none;
-
-        padding:0;
-
+    html,
+    body {
+        width: 80mm;
+        margin: 0;
+        padding: 0;
     }
 
-    .botao{
+    .cupom {
+        width: 72mm;
+        margin: 0 auto;
+        padding: 2mm 0;
+    }
 
-        display:none;
-
+    .botao {
+        display: none !important;
     }
 
 }
