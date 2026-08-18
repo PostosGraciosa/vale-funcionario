@@ -1,8 +1,5 @@
-// URL base da API
-const API_BASE_URL = "http://localhost:8000";
-
-// Chave da API (substitua pela chave real)
-const API_KEY = "Od9%l7-4>:#Z";
+// URL base da API intermediária (Starlette)
+const API_BASE_URL = "http://localhost:8001";
 
 // Elementos do formulário
 const selectEmpresa = document.getElementById("empresa");
@@ -177,16 +174,17 @@ function imprimirVale(dados, destino) {
 
 async function carregarSubsidiarias() {
     try {
-        const response = await fetch(`${API_BASE_URL}/api-key/subsidiaries`, {
-            method: "GET",
-            headers: { "x-api-key": API_KEY }
-        });
+        const response = await fetch(`${API_BASE_URL}/subsidiarias`);
 
-        if (!response.ok) throw new Error("Falha ao carregar as subsidiárias");
+        if (!response.ok) {
+            throw new Error("Falha ao carregar as subsidiárias");
+        }
 
         const subsidiaries = await response.json();
 
+        // Limpa opções atuais
         selectEmpresa.innerHTML = '<option value="">Selecione o posto</option>';
+
         subsidiaries.forEach((subsidiary) => {
             let option = document.createElement("option");
             option.value = subsidiary.name;
@@ -195,6 +193,7 @@ async function carregarSubsidiarias() {
             option.dataset.cnpj = subsidiary.cnpj;
             selectEmpresa.appendChild(option);
         });
+
     } catch (error) {
         alert("Não foi possível carregar as subsidiárias. Verifique sua conexão.");
         console.error(error);
@@ -204,24 +203,25 @@ async function carregarSubsidiarias() {
 async function carregarFuncionarios(subsidiarieId) {
     try {
         const response = await fetch(
-            `${API_BASE_URL}/api-key/subsidiaries/${subsidiarieId}/employees/status/1`,
-            {
-                method: "GET",
-                headers: { "x-api-key": API_KEY }
-            }
+            `${API_BASE_URL}/subsidiarias/${subsidiarieId}/funcionarios`
         );
 
-        if (!response.ok) throw new Error("Falha ao carregar os funcionários");
+        if (!response.ok) {
+            throw new Error("Falha ao carregar os funcionários");
+        }
 
         const employees = await response.json();
 
+        // Limpa opções atuais
         selectFuncionario.innerHTML = '<option value="">Selecione o funcionário</option>';
+
         employees.forEach((employee) => {
             let option = document.createElement("option");
             option.value = employee.id;
             option.textContent = employee.name;
             selectFuncionario.appendChild(option);
         });
+
     } catch (error) {
         alert("Não foi possível carregar os funcionários. Verifique sua conexão.");
         console.error(error);
@@ -232,10 +232,16 @@ async function carregarFuncionarios(subsidiarieId) {
 // Eventos
 // ------------------------------------------------------------------
 
+// Quando muda a subsidiária
 selectEmpresa.addEventListener("change", function () {
     const opcaoSelecionada = this.options[this.selectedIndex];
+
+    // Preenche CNPJ
     inputCnpj.value = opcaoSelecionada.dataset.cnpj || "";
+
+    // Limpa funcionários
     selectFuncionario.innerHTML = '<option value="">Selecione o funcionário</option>';
+
     if (opcaoSelecionada.dataset.id) {
         carregarFuncionarios(opcaoSelecionada.dataset.id);
     }
@@ -246,11 +252,13 @@ selectEmpresa.addEventListener("change", function () {
 // ------------------------------------------------------------------
 
 async function emitirVale(destino) {
+    // Validação do formulário
     if (!document.getElementById("formVale").checkValidity()) {
         document.getElementById("formVale").reportValidity();
         return;
     }
 
+    // Obtém dados selecionados
     const empresaOption = selectEmpresa.options[selectEmpresa.selectedIndex];
     const funcionarioOption = selectFuncionario.options[selectFuncionario.selectedIndex];
 
@@ -262,24 +270,29 @@ async function emitirVale(destino) {
     const numeroGerado = gerarNumeroVale();
     const dataValeISO = document.getElementById("dataVale").value;
     const dataFormatada = formatarData(dataValeISO);
+
+    // Calcula o ciclo mensal baseado na data do vale
     const { start_date, end_date } = obterCicloMensal(dataValeISO);
 
+    // Monta objeto para o backend
     const body = {
-        sheets: [{
-            employee_id: parseInt(employeeId, 10),
-            start_date: start_date,
-            end_date: end_date,
-            subsidiarie_id: parseInt(subsidiarieId, 10),
-            operational_error_adjustment: valorVale
-        }]
+        sheets: [
+            {
+                employee_id: parseInt(employeeId, 10),
+                start_date: start_date,
+                end_date: end_date,
+                subsidiarie_id: parseInt(subsidiarieId, 10),
+                operational_error_adjustment: valorVale
+            }
+        ]
     };
 
     try {
-        const response = await fetch(`${API_BASE_URL}/api-key/monthly_sheets/bulk`, {
+        // Registra o desconto na planilha mensal via API intermediária
+        const response = await fetch(`${API_BASE_URL}/vales`, {
             method: "PUT",
             headers: {
-                "Content-Type": "application/json",
-                "x-api-key": API_KEY
+                "Content-Type": "application/json"
             },
             body: JSON.stringify(body)
         });
@@ -288,12 +301,16 @@ async function emitirVale(destino) {
             let errorDetail = "Erro ao registrar o vale na planilha.";
             try {
                 const errorData = await response.json();
-                if (errorData.detail) errorDetail = errorData.detail;
-            } catch {}
+                if (errorData.detail) {
+                    errorDetail = errorData.detail;
+                }
+            } catch {
+                // mantém mensagem padrão
+            }
             throw new Error(errorDetail);
         }
 
-        // Monta objeto com dados para impressão
+        // Se a requisição for bem-sucedida, monta os dados para impressão
         const dadosVale = {
             empresa: empresaOption.value,
             cnpj: inputCnpj.value,
@@ -304,7 +321,7 @@ async function emitirVale(destino) {
             data: dataFormatada
         };
 
-        // Salva no localStorage (opcional, mantido para debug)
+        // Salva no localStorage (opcional)
         localStorage.setItem("valeAtual", JSON.stringify(dadosVale));
 
         // Chama a impressão via PrintJS
@@ -330,6 +347,7 @@ document.getElementById("btnTermica").addEventListener("click", function () {
 // Inicialização
 // ------------------------------------------------------------------
 
+// Define data atual como padrão
 (function definirDataAtual() {
     const hoje = new Date();
     const ano = hoje.getFullYear();
@@ -338,4 +356,5 @@ document.getElementById("btnTermica").addEventListener("click", function () {
     document.getElementById("dataVale").value = `${ano}-${mes}-${dia}`;
 })();
 
+// Carrega as subsidiárias ao iniciar
 carregarSubsidiarias();
